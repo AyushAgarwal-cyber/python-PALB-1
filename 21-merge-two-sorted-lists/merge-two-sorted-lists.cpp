@@ -26,11 +26,9 @@ public:
         }
         if(list1!=nullptr){
             temp->next=list1;
-            list1=list1->next;
         }
-        if(list2!=nullptr){
+        else{
             temp->next=list2;
-            list2=list2->next;
         }
         return dummy->next;
     }
