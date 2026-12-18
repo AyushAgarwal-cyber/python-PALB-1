@@ -1,22 +1,20 @@
 class Solution {
 public:
     bool isLongPressedName(string name, string typed) {
-        int i = 0;
-        int j = 0;
-
-        while (j < typed.size()) {
-            if (i < name.size() && name[i] == typed[j]) {
+        int i=0;
+        int j=0;
+        while(j<typed.length()){
+            if(i<name.length() && name[i]==typed[j]){
                 i++;
                 j++;
             }
-            else if (j > 0 && typed[j] == typed[j - 1]) {
+            else if(j>0 && typed[j]==typed[j-1]){
                 j++;
             }
-            else {
+            else{
                 return false;
             }
         }
-
-        return i == name.size();
+        return i==name.length();
     }
 };
