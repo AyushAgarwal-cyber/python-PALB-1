@@ -1,33 +1,34 @@
 class Solution {
 public:
     bool buddyStrings(string s, string goal) {
-        if (s.size() != goal.size())
+        if(s.length()!=goal.length()){
             return false;
-
-        if (s == goal) {
-            vector<int> freq(26, 0);
-
-            for (char c : s) {
-                freq[c - 'a']++;
-
-                if (freq[c - 'a'] >= 2)
+        }
+        if(s==goal){
+           int freq[26]={0};
+            for(int i=0;i<s.length();i++){
+                freq[s[i]-'a']++;
+                if(freq[s[i]-'a']>1){
                     return true;
+                }
             }
-
             return false;
         }
-
-        vector<int> diff;
-
-        for (int i = 0; i < s.size(); i++) {
-            if (s[i] != goal[i])
-                diff.push_back(i);
+        int first=-1;
+        int second=-1;
+        for(int i=0;i<s.length();i++){
+            if(s[i]!=goal[i]){
+                if(first==-1){
+                    first=i;
+                }
+                else if(second==-1){
+                    second=i;
+                }
+                else{
+                    return false;
+                }
+            }
         }
-
-        if (diff.size() != 2)
-            return false;
-
-        return s[diff[0]] == goal[diff[1]] &&
-               s[diff[1]] == goal[diff[0]];
+        return second!=-1 && s[first]==goal[second] && goal[first]==s[second];
     }
 };
